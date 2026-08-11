@@ -1,0 +1,167 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    /* Background nuansa profesional cerah (Biru Pastel / Mint) */
+    background: linear-gradient(135deg, #a8edd9 0%, #c2e9fb 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* --- BOOT SCREEN --- */
+#boot-screen {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #2d3436; 
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #f1c40f; 
+    font-family: 'Press Start 2P', cursive;
+    font-size: 20px;
+    letter-spacing: 2px;
+    animation: fadeOut 0.5s ease-in-out forwards;
+    animation-delay: 2.5s;
+    pointer-events: none;
+}
+
+.nintendo-logo {
+    animation: dropDown 2s ease-out;
+}
+
+@keyframes dropDown {
+    0% { transform: translateY(-100vh); opacity: 0; }
+    60% { transform: translateY(0); opacity: 1; }
+    80% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; visibility: hidden; }
+}
+
+/* --- KONSOL UTAMA --- */
+.console-container {
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    border-radius: 40px;
+    width: 360px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* --- LAYAR --- */
+.screen-frame {
+    background: #dfe6e9;
+    padding: 10px;
+    border-radius: 20px;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+}
+
+.screen {
+    background: #f1f2f6;
+    height: 250px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+#menu-screen, #app-screen {
+    height: 100%; width: 100%;
+    overflow-y: auto; 
+    scrollbar-width: none;
+}
+#menu-screen::-webkit-scrollbar, #app-screen::-webkit-scrollbar { display: none; }
+
+/* Menu Styles */
+.title { color: #0984e3; text-align: center; margin-top: 20px; font-weight: 800; }
+.subtitle { text-align: center; font-size: 12px; color: #636e72; margin-bottom: 15px; }
+.menu-items { display: flex; flex-direction: column; gap: 10px; padding: 0 20px 20px; }
+
+.menu-item {
+    background: white; padding: 8px 15px; border-radius: 12px; font-size: 14px; color: #555;
+    transition: all 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: flex; align-items: center; gap: 10px;
+}
+
+.menu-item.selected { background: #0984e3; color: white; transform: scale(1.05); box-shadow: 0 5px 15px rgba(9, 132, 227, 0.4); }
+
+/* --- CONTROLS AREA --- */
+.controls-area {
+    display: flex; justify-content: space-between; align-items: center; padding: 0 10px;
+}
+
+.d-pad {
+    display: grid;
+    grid-template-columns: 40px 40px 40px;
+    grid-template-rows: 40px 40px 40px;
+}
+
+.d-btn {
+    width: 100%; height: 100%; background: #b2bec3; border: none;
+    color: #2d3436; font-size: 14px; cursor: pointer;
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: inset 2px 2px 5px rgba(255,255,255,0.5), inset -2px -2px 5px rgba(0,0,0,0.1);
+}
+.d-btn:active { background: #0984e3; color: white; }
+
+.d-btn.up { grid-column: 2; grid-row: 1; border-radius: 8px 8px 0 0; }
+.d-btn.left { grid-column: 1; grid-row: 2; border-radius: 8px 0 0 8px; }
+.d-btn.center { grid-column: 2; grid-row: 2; background: #636e72; pointer-events: none; }
+.d-btn.right { grid-column: 3; grid-row: 2; border-radius: 0 8px 8px 0; }
+.d-btn.down { grid-column: 2; grid-row: 3; border-radius: 0 0 8px 8px; }
+
+/* ACTION BUTTONS */
+.action-buttons { display: flex; gap: 15px; }
+.btn-group { display: flex; flex-direction: column; align-items: center; }
+.btn-group span { font-size: 10px; color: #666; margin-top: 5px; font-weight: 600; }
+
+.btn-action {
+    width: 50px; height: 50px; border-radius: 50%; border: none;
+    font-weight: bold; font-size: 18px; color: white; cursor: pointer;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.1); transition: transform 0.1s;
+}
+.btn-action:active { transform: translateY(5px); box-shadow: none; }
+.btn-action.a { background: linear-gradient(to bottom right, #0984e3, #74b9ff); }
+.btn-action.b { background: linear-gradient(to bottom right, #fdcb6e, #ffeaa7); color: #444; }
+
+/* UTILITIES */
+.hidden { display: none !important; }
+.active { display: block; }
+.scroll-text { height: 100%; padding: 20px; font-size: 14px; line-height: 1.6; color: #2d3436; }
+
+/* Styles untuk Typing Effect */
+#typing-content { white-space: pre-wrap; }
+.cursor { display: inline-block; width: 2px; height: 14px; background: #0984e3; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Galeri Mode */
+#app-screen.gallery-mode { padding: 0 !important; }
+.gallery-full-img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.gallery-caption-overlay {
+    position: absolute; bottom: 0; left: 0; width: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white;
+    padding: 15px; text-align: center; font-size: 14px;
+}
