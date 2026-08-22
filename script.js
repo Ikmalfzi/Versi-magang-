@@ -1,13 +1,16 @@
 // --- KONFIGURASI DATA ---
 const spotifyList = [
     { title: "Semangat Kerja 🎧", link: "https://open.spotify.com/embed/artist/5vjmcREJLxyDVkcb0KjNz9?si=UfRduBjiT8qm_DW6T-RTAg&utm_source=copy-link" }, 
-    { title: "Kopi & Deadline ☕", link: "https://open.spotify.com/embed/artist/51kyrUsAVqUBcoDEMFkX12?si=nEiMt23ASfyGlCd85hr_9w" }
+    { title: "Kopi & Santai ☕", link: "https://open.spotify.com/embed/artist/51kyrUsAVqUBcoDEMFkX12?si=nEiMt23ASfyGlCd85hr_9w" }
 ];
 
 const photos = [
     { src: "1.jpeg", caption: "" },
     { src: "2.jpeg", caption: "" },
-    { src: "3.jpeg", caption: "" }
+    { src: "3.jpeg", caption: "" },
+    { src: "4.jpeg", caption: "" },
+    { src: "5.jpeg", caption: "" },
+    { src: "6.jpeg", caption: "" },
 ];
 
 // Surat untuk fitur Typing Effect (Versi Magang)
@@ -272,11 +275,11 @@ function gameLoop() {
             // Kumpulan kata-kata Game Over pilihan kamu
             const gameOverMessages = [
                 "Nyusun balok Tetris aja berantakan, apalagi nyusun perencanaan karier 5 tahun ke depan? Mending seduh mie instan dulu di pantry! 🍜🫠",
-                "Rintangan game ini emang susah, tapi masih kalah susah dibanding bertahan hidup pakai sisa uang 50 ribu di minggu terakhir sebelum gajian! 😭🥖",
                 "Skor boleh mentok, yang penting tanggal 27 gaji tetap masuk! Balik fokus ke web pjm griya dulu yuk! 💸📊",
+                 "Nyusun balok Tetris aja berantakan, apalagi nyusun perencanaan karier 5 tahun ke depan? Mending seduh mie instan dulu di pantry! 🍜🫠",
                 "Skor rendah gini tandanya otak udah minta di-refresh. Waktunya jalan santai ke pantry buat seduh kopi good day hari ini! ☕🚶‍♂️",
                 "Nyusun balok Tetris aja keteteran, gimana mau nyusun rumus Excel =VLOOKUP yang dari tadi #N/A terus? Balik ke tabel dulu yuk! 📈🫠",
-                "Tetris-nya udah Game Over, tapi jam kerja masih sisa 4 jam lagi. Bertahanlah lanjut main lagi gk sih eh.. maksud ku lanjut kerja, Sabtu dan Minggu sudah membayang-bayang! 🗓️🏖️"
+
             ];
 
             // Ambil 1 pesan acak
